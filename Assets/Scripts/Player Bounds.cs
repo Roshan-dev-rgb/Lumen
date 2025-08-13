@@ -1,0 +1,44 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor.Rendering;
+using UnityEngine;
+
+public class PlayerBounds : MonoBehaviour
+{
+    public float min_X = -2.6f,max_X = 2.6f, min_Y =-5.6f;
+    public bool out_Of_Bounds;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        CheckBounds();
+    }
+    void CheckBounds()
+    {
+        Vector2 temp = transform.position;
+        if(temp.x > max_X)
+        {
+            temp.x = max_X;
+        }
+        if (temp.x < min_X)
+        {
+            temp.x = min_X;
+        }
+        transform.position = temp;
+        if (temp.y <= min_Y)
+        {
+            if (!out_Of_Bounds)
+            {
+                out_Of_Bounds = true;
+                //SoundManager.instance.DeathSound();
+                //GameManager.instance.RestartGame();
+            }
+        }
+
+    }
+}
